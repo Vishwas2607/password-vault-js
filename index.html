@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Vault App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <header>
+                <h1>PASSWORD VAULT</h1>
+                <button id="toggle-btn">
+                    Dark
+                </button>
+        </header>
+        <section>
+            <div id="form-container">
+                <h2 id="form-title">Add New Password</h2>
+                <form id="myform" class="myform">
+                    <div class="form-input">
+                    <label for="website">Website: </label>
+                    <input type="text" id="website" placeholder="Enter website url">
+                    </div>
+
+                    <div class="form-input">
+                    <label for="username">Username: </label>
+                    <input type="text" id="username" placeholder="Enter username">
+                    </div>
+
+                    <div class="form-input">
+                    <label for="password">Enter Password: </label>
+                    <input type="password" id="password" placeholder="Enter password" >
+                    </div>
+
+                    <div>
+                     <label for="show-password">Show Password</label>
+                     <input type="checkbox" id="view-password"/>
+                     </div>
+
+                    <div id="error-box" style="display: none; color:red;" role="alert" aria-live="assertive"></div>
+                    <button type="submit" id="submit-btn">Save Password</button>
+                </form>
+            </div>
+        </section>
+        <section>
+            <div id="masterkey-container" style="display: none;">
+                <div id="masterkey-box">
+                    <p>
+                        Please enter MasterKey to see passwords.
+                    </p>
+                    <label for="master-key">Enter MasterKey: </label>
+                    <input type="text" id="master-key" role="alert" placeholder="Enter master key"/>
+                    <button id="confirm-masterkey" role="alert" aria-live="assertive">Confirm MasterKey</button>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div id="search-container">
+                    <form id="search-form">
+                    <label> Search By:
+                    <select name="search-by" id="search-by">
+                        <option value="website" name="search-by">Website</option>
+                        <option value="username" name="search-by">Username</option>
+                    </select>
+                    </label>
+                    <div id="search-box">
+                        <input type="text" id="search-bar" placeholder="Search..." aria-describedby="Input area for search.">
+                        <button type="submit" id="search-btn" aria-label="search-btn"><img id="search-icon" src="search.png" alt="Search-Icon" aria-describedby="Search button icon." loading="lazy"></button>
+                    </div>
+                </form>
+                <div id="cards-container">
+                    <h2>Password Cards</h2>
+                    <div id="cards-box">
+                        <h3 id="nopasswords" style="display: none; color:red;" role="alert" aria-live="polite">NO Passwords!!!</h3>
+                    </div>
+                    <div id="loader"></div>
+                    <h3 id="loader-text" style="display: none;"></h3>
+                </div>
+            </div>
+            <footer><p>&copy; 2024 SecureVault | Zero-Knowledge Encryption Powered by <a href="https://cryptojs.gitbook.io" target="_blank" rel="noopener">CryptoJS</a></p></footer>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="env.js" ></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
